@@ -10,6 +10,11 @@
   "sortTailwindcss": false,
   "sortPackageJson": false,
   "ignorePatterns": [
+    "apps/0*-*/**",
+    "apps/1*-*/**",
+    "apps/website/**",
+    "tools/**",
+    "trials/**",
     "**/node_modules/**",
     "**/dist/**",
     "**/build/**",

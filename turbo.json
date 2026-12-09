@@ -17,6 +17,24 @@
     "test": {
       "dependsOn": ["^test"]
     },
+    "check": {
+      "cache": false
+    },
+    "@workshop/website#type-check": {
+      "cache": false
+    },
+    "@workshop/website#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/{apps,packages,tools,trials}/**",
+        "$TURBO_ROOT$/{package.json,bun.lock,bunfig.toml,turbo.json,tsconfig.json,vitest.config.ts,.gitignore,.oxlintrc.json,.oxfmtrc.jsonc,*.md}",
+        "!$TURBO_ROOT$/**/{node_modules,dist,.astro,.turbo,.cache,.check-*,.lint-*,.emit-*}/**",
+        "!src/generated/**",
+        "!public/downloads/**"
+      ],
+      "outputs": ["dist/**", "src/generated/**", "public/downloads/**"],
+      "env": ["SITE_BASE", "SITE_URL"]
+    },
     "clean": {
       "cache": false
     }

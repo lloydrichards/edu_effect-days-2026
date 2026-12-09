@@ -1,0 +1,17 @@
+{
+  "name": "@workshop/07-evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs",
+    "check": "node check/run.mjs"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@effect/tsgo": "0.74.1"
+  }
+}

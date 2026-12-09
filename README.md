@@ -1,42 +1,50 @@
 # edu_effect-days-2026
 
-A TypeScript workspace built with Effect. Runtime: `bun`. Package manager: `bun@1.4.2`.
+Effect Days 2026 workshop monorepo, managed with Bun and Turborepo.
 
 ## Get started
 
-Use Bun 1.4.2 and Node.js 24 or later. Run from the project root:
+Use Bun 1.4.2 and Node.js 24.12 or later. From the repository root:
 
 ```sh
 bun install
+bun run dev
 ```
 
-## Workspaces
+The teaching website runs at http://localhost:4321/.
 
-This workspace has no application yet. Add targets with `stack-effect add`.
+## Layout
 
-Shared compiler configuration lives in `packages/config-typescript`. Workspace READMEs describe local setup, configuration, and development commands.
+- `apps/00-type-safety` through `apps/10-observability`: eleven independent exercise applications.
+- `apps/website`: the Astro teaching site.
+- `tools`: shared grading and mutation-testing tools.
+- `packages/config-typescript`: shared compiler configuration, including `workshop.json` for the exercises.
+- `trials`: larger polling-server experiments. The host fixture is an isolated Bun workspace so it can be copied into temporary folders.
+
+[WORKSHOP.md](WORKSHOP.md) describes the workshop, [effect-4.md](effect-4.md) covers the Effect APIs it uses, and [INTEGRATION.md](INTEGRATION.md) records the upstream source and integration boundaries. The separate afternoon repository is not imported.
 
 ## Commands
 
-Run from the project root. Build and test commands run in workspaces that define the corresponding script. Without a monorepo tool, use the commands in each workspace README.
+Run from the repository root:
 
-| Command              | Purpose                    |
-| -------------------- | -------------------------- |
-| `bun run build`      | Build workspaces           |
-| `bun run type-check` | Check workspace TypeScript |
+| Command                        | Purpose                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `bun run dev`                  | Serve the teaching website                                                  |
+| `bun run build`                | Build the website and downloadable monorepo snapshot                        |
+| `bun run type-check`           | Check website TypeScript                                                    |
+| `bun run test`                 | Run the six existing exercise example-test suites                           |
+| `bun run workshop:check`       | Grade every exercise sequentially; intentionally red before completing them |
+| `bun run lint`                 | Lint monorepo support configuration                                         |
+| `bun run format:check`         | Check formatting outside imported teaching materials                        |
+| `bun run trial errors --check` | Run a larger polling-server trial                                           |
 
-- `bun run lint` lints source files.
-- `bun run format` formats files.
-  When a package has tests, add a `"test": "vitest run"` script to its `package.json`. Run it from the package or use the workspace test command from the root.
-
-## Initial scaffold recipe
-
-From a separate parent directory, create a new `edu_effect-days-2026` directory:
+Target one application without changing directories:
 
 ```sh
-bunx stack-effect@latest create edu_effect-days-2026 --target workspace/edu_effect-days-2026:workspace-devenv-nix-flake --monorepo turbo --yes
+bun run --filter @workshop/00-type-safety start
+bun run --filter @workshop/00-type-safety check
+bun run --filter @workshop/02-linting lint
+bun run --filter @workshop/website check
 ```
 
-This records the stack selection when this README was first generated. It does not include later code changes or targets added with `stack-effect add`. `@latest` and catalog updates can change the generated output.
-
-See the [Stack Effect documentation](https://stack-effect.lloydrichards.dev) for CLI commands, targets, modules, and catalog options.
+Root lint/format exclude teaching materials and fixtures so they do not rewrite deliberately faulty examples. Each exercise’s grading script enforces its own compiler, lint and behavioural requirements.

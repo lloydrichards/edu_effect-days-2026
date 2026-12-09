@@ -1,0 +1,18 @@
+{
+  "name": "@workshop/10-observability",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "cd dark && node production.mjs",
+    "traces": "node traced/traces.mjs",
+    "check": "node check/run.mjs traced"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@effect/tsgo": "0.74.1"
+  }
+}

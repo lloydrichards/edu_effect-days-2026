@@ -5,6 +5,13 @@
     "./node_modules/@effect/tsgo/oxlint-presets/effect-native.json",
     "./node_modules/@effect/tsgo/oxlint-presets/strict.json"
   ],
+  "ignorePatterns": [
+    "apps/0*-*/**",
+    "apps/1*-*/**",
+    "apps/website/**",
+    "tools/**",
+    "trials/**"
+  ],
   "options": {
     "denyWarnings": false
   },

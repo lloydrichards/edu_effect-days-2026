@@ -22,6 +22,12 @@ tsconfig.tsbuildinfo
 .DS_Store
 Thumbs.db
 
+# workshop scratch output
+.check-*
+.lint-*
+.emit-*
+report.json
+
 # test
 coverage
 playwright-report

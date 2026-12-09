@@ -1,0 +1,4 @@
+{
+  "extends": "../../packages/config-typescript/workshop.json",
+  "include": ["src"]
+}

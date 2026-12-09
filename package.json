@@ -9,28 +9,36 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "workshop:check": "turbo run check --filter='@workshop/0*' --filter='@workshop/1*' --concurrency=1 --continue=always",
+    "site": "bun run --filter @workshop/website dev",
+    "trial": "node trials/run.mjs",
     "type-check": "turbo run type-check",
     "clean": "turbo run clean && git clean -xdf node_modules .cache .turbo dist tsconfig.tsbuildinfo",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "effect-tsgo oxlint --disable-nested-config",
+    "lint:fix": "effect-tsgo oxlint --disable-nested-config --fix",
     "test": "turbo run test",
     "prepare": "effect-tsgo patch --oxlint"
   },
   "devDependencies": {
-    "turbo": "^2.11.11",
+    "turbo": "^2.11.14",
     "oxfmt": "^0.78.0",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2006",
-    "vitest": "^5.1.0",
-    "@effect/tsgo": "0.68.1",
-    "typescript": "7.0.2"
+    "vitest": "^5.1.2",
+    "@effect/tsgo": "0.74.1",
+    "typescript": "7.0.2",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/tap-runner": "10.1.1",
+    "@types/node": "24.19.4",
+    "tsrs": "7.1.0-beta.tsrs5"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=24.12"
   },
   "workspaces": [
-    "packages/config-typescript"
+    "packages/*",
+    "apps/*"
   ]
 }
