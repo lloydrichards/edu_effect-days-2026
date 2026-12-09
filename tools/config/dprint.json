@@ -1,0 +1,68 @@
+{
+  "$schema": "https://dprint.dev/schemas/v0.json",
+  "incremental": true,
+  "includes": [
+    "../../apps/workshop/**/*.{ts,tsx,mjs,json,html,css}",
+    "../../apps/slides-afternoon/**/*.{ts,json,md,vue,html,css}",
+    "../../packages/domain/**/*.{ts,json}",
+    "../../packages/slidev-addon/**/*.{ts,json,md,vue}"
+  ],
+  "indentWidth": 2,
+  "lineWidth": 80,
+  "newLineKind": "lf",
+  "exec": {
+    "cwd": "${configDir}/../..",
+    "associations": [
+      "**/apps/workshop/src/web/**/*.{ts,tsx}",
+      "!**/*.test.{ts,tsx}"
+    ],
+    "commands": [
+      {
+        "command": "node tools/stack-chains.mjs {{ext}}",
+        "associations": ["**/apps/workshop/src/web/**/*.{ts,tsx}"],
+        "cacheKeyFiles": ["tools/stack-chains.mjs"]
+      }
+    ]
+  },
+  "typescript": {
+    "associations": ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+    "semiColons": "asi",
+    "quoteStyle": "alwaysDouble",
+    "trailingCommas": "never",
+    "operatorPosition": "maintain",
+    "arrowFunction.useParentheses": "force"
+  },
+  "markup": {
+    "html.scriptIndent": true,
+    "html.styleIndent": true,
+    "doctypeKeywordCase": "ignore"
+  },
+  "excludes": [
+    "**/dist",
+    "**/build",
+    "**/coverage",
+    "**/*.tsbuildinfo",
+    ".repos",
+    ".agents",
+    ".scratch",
+    "../stack-chains.mjs",
+    "**/.*",
+    "!.gcx.yaml",
+    "!.mcp.json",
+    "!.github",
+    "!.github/**/*",
+    "!.oxlintrc.json",
+    "!.vscode",
+    "!.vscode/**/*",
+    "**/node_modules/**"
+  ],
+  "plugins": [
+    "https://plugins.dprint.dev/exec-0.9.0.json@939c28cce4022e2676ac9596585448c16abee12b8ccb0320a9eb9596ade1c219",
+    "https://plugins.dprint.dev/typescript-0.93.4.wasm",
+    "https://plugins.dprint.dev/markdown-0.20.0.wasm",
+    "https://plugins.dprint.dev/json-0.21.1.wasm",
+    "npm:dprint-plugin-markup@0.28.0",
+    "npm:dprint-plugin-malva@0.16.1",
+    "npm:dprint-plugin-yaml@0.6.0"
+  ]
+}

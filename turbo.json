@@ -1,13 +1,34 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
+  "globalDependencies": ["packages/config-typescript/*.json"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["VITE_*"],
       "outputs": ["dist/**"]
     },
     "dev": {
+      "persistent": true,
+      "cache": false,
+      "passThroughEnv": [
+        "ALCHEMY_*",
+        "VITE_*",
+        "TELEMETRY",
+        "DOCKER_BIN",
+        "OTEL_*",
+        "JOIN_CODE",
+        "PARTICIPANT_COOKIE_KEY",
+        "RESULTS_WEBHOOK_URL",
+        "WORKSHOP_DOMAIN",
+        "FACILITATOR_EMAILS",
+        "INFISICAL_*",
+        "CLOUDFLARE_*",
+        "SITE_*"
+      ]
+    },
+    "dev:devtools": {
       "persistent": true,
       "cache": false
     },
@@ -20,15 +41,15 @@
     "check": {
       "cache": false
     },
-    "@workshop/website#type-check": {
+    "@workshop/slides-morning#type-check": {
       "cache": false
     },
-    "@workshop/website#build": {
+    "@workshop/slides-morning#build": {
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/{apps,packages,tools,trials}/**",
-        "$TURBO_ROOT$/{package.json,bun.lock,bunfig.toml,turbo.json,tsconfig.json,vitest.config.ts,.gitignore,.oxlintrc.json,.oxfmtrc.jsonc,*.md}",
-        "!$TURBO_ROOT$/**/{node_modules,dist,.astro,.turbo,.cache,.check-*,.lint-*,.emit-*}/**",
+        "$TURBO_ROOT$/{apps,packages,tools,trials,docs,telemetry,workshops}/**",
+        "$TURBO_ROOT$/{package.json,bun.lock,bunfig.toml,flake.nix,flake.lock,.envrc,turbo.json,tsconfig*.json,vitest.config.ts,.gcx.yaml,.mcp.json,.gitignore,.oxlintrc.json,.oxfmtrc.jsonc,*.md}",
+        "!$TURBO_ROOT$/**/{node_modules,dist,.astro,.turbo,.cache,.alchemy,.workshops,.check-*,.lint-*,.emit-*}/**",
         "!src/generated/**",
         "!public/downloads/**"
       ],

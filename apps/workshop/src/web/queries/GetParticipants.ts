@@ -1,0 +1,27 @@
+import { LoadError, toLoadError } from "#domain"
+import { ApiClient } from "#services"
+import { ParticipantSummary } from "@workshop/domain"
+import { Effect, Schema } from "effect"
+import { Query } from "effect/ui"
+
+/** Polled, since joining and responding aren't streamed to the Dashboard. */
+export class GetParticipants
+  extends Query.Service<GetParticipants>()("web.GetParticipants", {
+    args: {},
+    success: Schema.Array(ParticipantSummary),
+    error: LoadError,
+    staleTime: "0 seconds",
+    refetchInterval: "5 seconds"
+  })
+{
+  static readonly layer = this.toLayer(
+    Effect.gen(function*() {
+      const { queryClient } = yield* ApiClient
+
+      return () =>
+        queryClient.facilitator
+          .listParticipants()
+          .pipe(Effect.mapError(toLoadError("the Participants")))
+    })
+  )
+}

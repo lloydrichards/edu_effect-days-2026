@@ -1,0 +1,52 @@
+import * as Cloudflare from "@alchemy.run/cloudflare"
+import * as Docker from "@alchemy.run/docker"
+import * as Infisical from "@alchemy.run/infisical"
+import * as Alchemy from "alchemy"
+import { Config, Effect, Layer } from "effect"
+import { protectFacilitatorPaths } from "./src/server/FacilitatorAccess.ts"
+import { LocalTelemetryStack } from "./src/server/LocalTelemetry.ts"
+import { LocalCollector } from "./src/server/OtlpConfig.ts"
+import Worker from "./src/server/Worker.ts"
+
+const StateLayer = Layer.unwrap(
+  Effect.map(
+    Alchemy.Stage,
+    (stage) => (stage === "prod" ? Cloudflare.state() : Alchemy.localState())
+  )
+)
+
+const DevProviders = Layer.mergeAll(Cloudflare.providers(), Docker.providers())
+
+// Production skips the Docker providers: CI has no Docker.
+const ProvidersLayer = Layer.unwrap(
+  Effect.map(Alchemy.Stage, (stage) =>
+    stage === "prod"
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- production yields no Docker resource
+      ? (Cloudflare.providers() as typeof DevProviders)
+      : DevProviders)
+)
+
+export default Alchemy.Stack(
+  "Workshop",
+  {
+    providers: ProvidersLayer,
+    state: StateLayer,
+    secrets: ({ stage }) =>
+      stage === "prod"
+        ? Layer.unwrap(
+          Effect.map(Config.String("INFISICAL_PROJECT"), (project) =>
+            // oxlint-disable-next-line effecttsgo/any-unknown-in-error-context -- Alchemy's SecretsLayer exposes unknown; preserve its provider failure handling.
+            Infisical.Secrets({ project, environment: "prod" }).layer)
+        )
+        : Alchemy.Secrets.DotEnv()
+  },
+  Effect.gen(function*() {
+    const collector = yield* LocalTelemetryStack
+    const worker = yield* Worker.pipe(
+      Effect.provideService(LocalCollector, collector)
+    )
+    yield* protectFacilitatorPaths(worker)
+
+    return { url: worker.url.as<string>() }
+  })
+)

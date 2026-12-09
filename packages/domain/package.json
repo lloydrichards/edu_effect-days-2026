@@ -1,0 +1,16 @@
+{
+  "name": "@workshop/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./Api": "./src/Api.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  },
+  "scripts": {
+    "build": "effect-tsgo tsrs --build tsconfig.json",
+    "type-check": "effect-tsgo tsrs --build tsconfig.json"
+  }
+}

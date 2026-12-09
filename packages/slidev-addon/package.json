@@ -1,0 +1,30 @@
+{
+  "name": "@workshop/slidev-addon",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "slidev-addon",
+    "slidev"
+  ],
+  "engines": {
+    "slidev": ">=53.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "type-check": "effect-tsgo tsrs --build tsconfig.json"
+  },
+  "dependencies": {
+    "uqr": "0.1.3"
+  },
+  "peerDependencies": {
+    "@slidev/client": ">=53.0.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.0",
+    "@types/node": "24.19.4",
+    "@workshop/app": "workspace:*",
+    "effect": "4.2.0",
+    "vitest": "5.1.2"
+  }
+}

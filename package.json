@@ -8,18 +8,34 @@
   "packageManager": "bun@1.4.2",
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev dev:devtools",
+    "dev:slides": "turbo run dev --filter=@workshop/slides-afternoon",
+    "fmt": "bun run format:afternoon:check",
+    "fmt:fix": "bun run format:afternoon",
+    "typecheck": "bun run type-check:afternoon",
+    "dev:morning": "turbo run dev --filter=@workshop/slides-morning",
+    "dev:afternoon": "turbo run dev dev:devtools --filter=@workshop/app --filter=@workshop/slides-afternoon",
+    "afternoon:stage": "node tools/afternoon-stages.mjs",
+    "seed": "bun run --filter @workshop/app seed",
     "workshop:check": "turbo run check --filter='@workshop/0*' --filter='@workshop/1*' --concurrency=1 --continue=always",
-    "site": "bun run --filter @workshop/website dev",
+    "site": "bun run dev:morning",
     "trial": "node trials/run.mjs",
     "type-check": "turbo run type-check",
     "clean": "turbo run clean && git clean -xdf node_modules .cache .turbo dist tsconfig.tsbuildinfo",
     "format": "oxfmt",
-    "format:check": "oxfmt --check",
-    "lint": "effect-tsgo oxlint --disable-nested-config",
-    "lint:fix": "effect-tsgo oxlint --disable-nested-config --fix",
-    "test": "turbo run test",
-    "prepare": "effect-tsgo patch --oxlint"
+    "format:check": "oxfmt --check && bun run format:afternoon:check",
+    "lint": "effect-tsgo oxlint --disable-nested-config && bun run lint:afternoon",
+    "lint:fix": "effect-tsgo oxlint --disable-nested-config --fix && bun run lint:afternoon:fix",
+    "test": "bun run test:tools && turbo run test",
+    "test:tools": "node --test tools/afternoon-stages.test.mjs",
+    "check": "bun run format:check && bun run lint && bun run type-check",
+    "check:afternoon": "bun run format:afternoon:check && bun run lint:afternoon && bun run type-check:afternoon",
+    "lint:afternoon": "node tools/afternoon-lint.mjs",
+    "lint:afternoon:fix": "bun run lint:afternoon --fix",
+    "format:afternoon:check": "dprint check --config tools/config/dprint.json",
+    "format:afternoon": "dprint fmt --config tools/config/dprint.json",
+    "type-check:afternoon": "turbo run type-check --filter=@workshop/domain --filter=@workshop/app --filter=@workshop/slidev-addon",
+    "prepare": "effect-tsgo patch --typescript --oxlint --tsrs"
   },
   "devDependencies": {
     "turbo": "^2.11.14",
@@ -32,11 +48,17 @@
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/tap-runner": "10.1.1",
     "@types/node": "24.19.4",
-    "tsrs": "7.1.0-beta.tsrs5"
+    "tsrs": "7.1.0-beta.tsrs5",
+    "dprint": "0.65.0",
+    "rolldown": "1.3.4"
   },
   "engines": {
     "node": ">=24.12"
   },
+  "trustedDependencies": [
+    "esbuild",
+    "workerd"
+  ],
   "workspaces": [
     "packages/*",
     "apps/*"

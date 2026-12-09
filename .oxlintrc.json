@@ -8,7 +8,13 @@
   "ignorePatterns": [
     "apps/0*-*/**",
     "apps/1*-*/**",
-    "apps/website/**",
+    "apps/slides-morning/**",
+    "apps/slides-afternoon/**",
+    "apps/workshop/**",
+    "packages/domain/**",
+    "packages/slidev-addon/**",
+    "docs/**",
+    "workshops/**",
     "tools/**",
     "trials/**"
   ],

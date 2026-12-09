@@ -1,0 +1,26 @@
+{
+  "extends": "../../packages/config-typescript/afternoon.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo/server.tsbuildinfo"
+  },
+  "references": [{ "path": "../../packages/domain" }],
+  "include": [
+    "src/server",
+    "scripts",
+    "test",
+    "alchemy.run.ts",
+    "vitest.config.ts",
+    "vite.config.ts"
+  ],
+  "exclude": [
+    // Type-checked by `tsconfig.web-test.json`.
+    "test/Responses.test.ts",
+    "test/ResultsOverlay.test.ts",
+    "test/Routes.test.ts",
+    "test/WebLoading.test.ts",
+    "test/WebSpans.test.ts"
+  ]
+}

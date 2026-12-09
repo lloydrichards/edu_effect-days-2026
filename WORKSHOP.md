@@ -6,7 +6,7 @@ A workshop on quality software when agents write much of the code. Effect Days 2
 
 ## Start here
 
-The original workshop website is at https://degoes.net/foundations-of-quality-software-2026/. This monorepo contains the teaching site in `apps/website` and each exercise directly under `apps/`. Run setup and site commands from the repository root.
+The original workshop website is at https://degoes.net/foundations-of-quality-software-2026/. This monorepo contains the teaching site in `apps/slides-morning` and each exercise directly under `apps/`. Run setup and site commands from the repository root.
 
 You need Node 24.12 or later, Bun 1.4.2 and Git (the evals exercise uses `git apply`). In this folder:
 
@@ -44,18 +44,15 @@ The exercises use Effect 4.2.0 and TypeScript 7.0.2. If you learned Effect 3, or
 
 ## The afternoon
 
-Max Brown. Theme: an Effect environment with guardrails, so an agent builds a robust system by default. One multi-step service runs through the whole afternoon, the Timed Poll. A facilitator starts a poll with a time limit. The service activates it, waits, closes it, snapshots the results, and delivers them, retrying if delivery fails. The new work is the timer, the sink, and then making that sequence durable.
+Max Brown’s Agent-Ready Effect session is now included in this monorepo. It uses the Timed Poll to teach service boundaries, telemetry, durable Workflows and Effect Cluster.
 
-- **Session 3, 13:30 to 15:00. An agent-ready environment.** Why automated checks beat markdown rules; designing the seams; implementing the timer and a sink; spans, domain attributes, logs and metrics an agent can query; using that telemetry to diagnose a runtime bug, which also exposes the durability flaw.
-- **Break, 15:00 to 15:15.**
-- **Session 4, 15:15 to 16:40. Durability by default.** The same service as a `Workflow` of `Activity`s, tested in-process; swapping the in-memory engine for Effect Cluster without changing the workflow; a Monday-morning checklist that ties the day together.
+| Piece                             | Where                                                |
+| --------------------------------- | ---------------------------------------------------- |
+| Current session plan and timings  | [Afternoon plan](docs/workshops/afternoon/README.md) |
+| Timed Poll specification          | [Timed Poll](docs/internal/timed-poll.md)            |
+| Nine demo/starter/solution stages | [Stage guide](workshops/afternoon/README.md)         |
+| Polling app                       | `apps/workshop`                                      |
+| Morning teaching site             | `apps/slides-morning`                                |
+| Afternoon Slidev deck             | `apps/slides-afternoon`                              |
 
-The afternoon's app, slides and session plan are in the [Effect Days 2026 workshop repository](https://github.com/Effect-TS/effect-days-2026-workshop):
-
-| Piece                                         | Where                                                                                                                                                                           |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The session plan, with timings and objectives | [`docs/workshop/afternoon-session.md`](https://github.com/Effect-TS/effect-days-2026-workshop/blob/a1f11d10f0b24fddb50add62456f5939763b76bc/docs/workshop/afternoon-session.md) |
-| The Timed Poll                                | [`docs/workshop/timed-poll.md`](https://github.com/Effect-TS/effect-days-2026-workshop/blob/a1f11d10f0b24fddb50add62456f5939763b76bc/docs/workshop/timed-poll.md)               |
-| Demo and exercise branches                    | [`docs/workshop/branches.md`](https://github.com/Effect-TS/effect-days-2026-workshop/blob/a1f11d10f0b24fddb50add62456f5939763b76bc/docs/workshop/branches.md)                   |
-| The polling app                               | [`apps/workshop`](https://github.com/Effect-TS/effect-days-2026-workshop/tree/a1f11d10f0b24fddb50add62456f5939763b76bc/apps/workshop)                                           |
-| The afternoon's slides                        | [`apps/slides`](https://github.com/Effect-TS/effect-days-2026-workshop/tree/a1f11d10f0b24fddb50add62456f5939763b76bc/apps/slides)                                               |
+Run `TELEMETRY=off bun run dev:afternoon` from the root for the app and deck. See [README.md](README.md) for commands and [INTEGRATION.md](INTEGRATION.md) for source provenance and boundaries.
